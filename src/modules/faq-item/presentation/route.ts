@@ -16,6 +16,7 @@ export const createFaqItemRoutes = (container: Container) => {
 
   router.post("/", container.faqItem.controller.add);
   router.get("/:faqId/items", container.faqItem.controller.findByFaqId);
+  router.patch("/:faqItemId", container.faqItem.controller.updateOne);
 
   return router;
 };

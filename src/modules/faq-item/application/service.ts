@@ -1,5 +1,8 @@
+import { NOT_FOUND } from "../../../constants/http";
+import appAssert from "../../../utils/appAssert";
 import { IFaqItemRepository } from "../domain/repository.interface";
 import { AddFaqItemDto } from "../dto/add";
+import { UpdateFaqItemDto } from "../dto/update";
 
 export class FaqItemService {
   private faqItemRepository: IFaqItemRepository;
@@ -14,5 +17,13 @@ export class FaqItemService {
 
   async findByFaqIq(faqId: string) {
     return this.faqItemRepository.findByFaqId(faqId);
+  }
+
+  async updateOne(faqItemId: string, payload: UpdateFaqItemDto) {
+    const existingFaqItem = await this.faqItemRepository.findOneById(faqItemId);
+
+    appAssert(existingFaqItem, NOT_FOUND, "FAQ question not found");
+
+    return this.faqItemRepository.updateOne(faqItemId, payload);
   }
 }

@@ -1,7 +1,8 @@
-import { CREATED, OK } from "../../../constants/http";
+import { CREATED, NO_CONTENT, OK } from "../../../constants/http";
 import catchErrors from "../../../utils/catchErrors";
 import { FaqItemService } from "../application/service";
 import { addFaqItemDto } from "../dto/add";
+import { updateFaqItemDto } from "../dto/update";
 
 export class FaqItemController {
   private faqItemService: FaqItemService;
@@ -24,5 +25,13 @@ export class FaqItemController {
 
     const serviceResponse = await this.faqItemService.findByFaqIq(faqId);
     return res.status(OK).json(serviceResponse);
+  });
+
+  updateOne = catchErrors(async (req, res) => {
+    const { faqItemId } = req.params;
+    const payload = updateFaqItemDto.parse(req.body);
+    await this.faqItemService.updateOne(faqItemId, payload);
+
+    return res.sendStatus(NO_CONTENT);
   });
 }

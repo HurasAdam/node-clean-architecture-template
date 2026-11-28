@@ -1,4 +1,5 @@
 import { AddFaqItemDto } from "../dto/add";
+import { UpdateFaqItemDto } from "../dto/update";
 import { FAqItemEntity } from "./entity";
 
 export interface IFaqItemRepository {
@@ -6,5 +7,12 @@ export interface IFaqItemRepository {
 
   countByFaqIds(faqIds: string[]): Promise<{ faqId: string; count: number }[]>;
 
+  findOneById(faqItemId: string): Promise<FAqItemEntity | null>;
+
   findByFaqId(faqId: string): Promise<FAqItemEntity[]>;
+
+  updateOne(
+    faqItemId: string,
+    payload: UpdateFaqItemDto,
+  ): Promise<FAqItemEntity | null>;
 }
