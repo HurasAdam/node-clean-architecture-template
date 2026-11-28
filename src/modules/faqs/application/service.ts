@@ -78,7 +78,21 @@ export class FaqService {
   }
 
   async updateTitle(faqId: string, payload: UpdateFaqTitleDto) {
-    return await this.faqRepository.updateTitle(faqId, payload);
+    const existingFaq = await this.faqRepository.findOneById(faqId);
+
+    appAssert(existingFaq, NOT_FOUND, "FAQ not found.");
+
+    const faqWithSameTitle = await this.faqRepository.findByTitle(
+      payload.title,
+    );
+
+    appAssert(
+      !faqWithSameTitle || faqWithSameTitle.id === faqId,
+      CONFLICT,
+      "FAQ with this title already exists.",
+    );
+
+    return this.faqRepository.updateTitle(faqId, payload);
   }
 
   async updateDescription(faqId: string, payload: UpdateFaqDescriptionDto) {
