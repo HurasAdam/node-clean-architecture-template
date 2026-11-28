@@ -15,4 +15,6 @@ export interface IFaqItemRepository {
     faqItemId: string,
     payload: UpdateFaqItemDto,
   ): Promise<FAqItemEntity | null>;
+
+  deleteOne(faqItemId: string): Promise<FAqItemEntity | null>;
 }

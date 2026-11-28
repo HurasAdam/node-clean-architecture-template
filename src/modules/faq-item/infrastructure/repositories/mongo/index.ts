@@ -77,13 +77,18 @@ export class FaqItemRepository implements IFaqItemRepository {
   }
 
   async updateOne(faqItemId: string, payload: UpdateFaqItemDto) {
-    console.log("P =>", payload);
     const doc = await this.model.findByIdAndUpdate(
       faqItemId,
       { $set: payload },
       { new: true, runValidators: true },
     );
 
+    if (!doc) return null;
+    return this.toDomain(doc);
+  }
+
+  async deleteOne(faqItemId: string): Promise<FAqItemEntity | null> {
+    const doc = await this.model.findByIdAndDelete(faqItemId);
     if (!doc) return null;
     return this.toDomain(doc);
   }

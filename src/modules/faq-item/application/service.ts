@@ -26,4 +26,12 @@ export class FaqItemService {
 
     return this.faqItemRepository.updateOne(faqItemId, payload);
   }
+
+  async deleteOne(faqItemId: string) {
+    const existingFaqItem = await this.faqItemRepository.findOneById(faqItemId);
+
+    appAssert(existingFaqItem, NOT_FOUND, "FAQ question not found");
+
+    return this.faqItemRepository.deleteOne(faqItemId);
+  }
 }
