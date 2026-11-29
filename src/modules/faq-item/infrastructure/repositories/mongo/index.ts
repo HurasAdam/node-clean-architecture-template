@@ -92,4 +92,8 @@ export class FaqItemRepository implements IFaqItemRepository {
     if (!doc) return null;
     return this.toDomain(doc);
   }
+
+  async deleteAllByFaqId(faqId: string): Promise<void> {
+    await this.model.deleteMany({ faqId });
+  }
 }

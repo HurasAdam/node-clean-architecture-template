@@ -126,4 +126,8 @@ export class FaqRepository implements IFaqRepository {
 
     return doc ? this.toDomain(doc) : null;
   }
+
+  async deleteOne(faqId: string): Promise<void> {
+    await this.model.findByIdAndDelete(faqId);
+  }
 }

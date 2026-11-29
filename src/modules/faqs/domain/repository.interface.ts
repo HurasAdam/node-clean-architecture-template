@@ -33,4 +33,6 @@ export interface IFaqRepository {
     faqId: string,
     status: "PUBLIC" | "UNPUBLIC",
   ): Promise<FAqEntity | null>;
+
+  deleteOne(faqId: string): Promise<void>;
 }

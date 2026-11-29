@@ -123,4 +123,13 @@ export class FaqService {
 
     await this.faqRepository.updateStatus(faqId, newStatus);
   }
+
+  async deleteOne(faqId: string) {
+    const faq = await this.faqRepository.findOneById(faqId);
+
+    appAssert(faq, NOT_FOUND, "FAQ not found.");
+
+    await this.faqItemRepository.deleteAllByFaqId(faqId);
+    await this.faqRepository.deleteOne(faqId);
+  }
 }

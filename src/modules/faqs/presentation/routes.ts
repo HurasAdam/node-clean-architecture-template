@@ -25,6 +25,7 @@ export const createFaqRoutes = (container: Container) => {
 
   router.patch("/:faqId/icon", container.faq.controller.updateIcon);
   router.patch("/:faqId/toggle-status", container.faq.controller.toggleStatus);
+  router.delete("/:faqId", container.faq.controller.deleteOne);
 
   return router;
 };

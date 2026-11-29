@@ -67,4 +67,10 @@ export class FaqController {
 
     return res.sendStatus(NO_CONTENT);
   });
+
+  deleteOne = catchErrors(async (req, res) => {
+    const { faqId } = req.params;
+    await this.faqService.deleteOne(faqId);
+    return res.sendStatus(NO_CONTENT);
+  });
 }

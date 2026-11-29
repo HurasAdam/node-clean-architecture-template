@@ -17,4 +17,6 @@ export interface IFaqItemRepository {
   ): Promise<FAqItemEntity | null>;
 
   deleteOne(faqItemId: string): Promise<FAqItemEntity | null>;
+
+  deleteAllByFaqId(faqId: string): Promise<void>;
 }
