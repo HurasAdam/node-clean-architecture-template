@@ -42,12 +42,13 @@ export class FaqRepository implements IFaqRepository {
   async find(): Promise<FaqListItemDto[]> {
     const docs = await this.model
       .find()
-      .select({ title: 1, status: 1, iconKey: 1 })
+      .select({ title: 1, status: 1, iconKey: 1, description: 1 })
       .lean();
 
     return docs.map((doc) => ({
       id: doc._id.toString(),
       title: doc.title,
+      description: doc.description,
       status: doc.status,
       iconKey: doc.iconKey,
     }));

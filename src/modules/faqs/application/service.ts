@@ -35,6 +35,8 @@ export class FaqService {
   async find(): Promise<FaqListItemDto[]> {
     const faqs = await this.faqRepository.find();
 
+    console.log("FAQS:", faqs);
+
     if (!faqs.length) return [];
 
     const faqIds = faqs.map((faq) => faq.id);
