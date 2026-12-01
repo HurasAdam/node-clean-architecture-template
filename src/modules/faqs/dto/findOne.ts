@@ -14,4 +14,5 @@ export interface FaqDetailsDto {
     surname: string;
     email: string;
   };
+  questions: { id: string; question: string; answer: string }[];
 }

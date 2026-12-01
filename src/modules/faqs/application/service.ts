@@ -54,6 +54,7 @@ export class FaqService {
     const faq = await this.faqRepository.findOneById(faqId);
 
     appAssert(faq, NOT_FOUND, "FAQ not found.");
+    const questions = await this.faqItemRepository.findByFaqId(faq.id);
 
     const [user, counts] = await Promise.all([
       this.userRepository.findOneById(faq.createdBy),
@@ -76,6 +77,11 @@ export class FaqService {
         surname: user.surname,
         email: user.email,
       },
+      questions: questions.map((q) => ({
+        id: q.id,
+        question: q.question,
+        answer: q.answer,
+      })),
     };
   }
 
