@@ -20,6 +20,7 @@ import { createSessionModule } from "../modules/sessions/session.module";
 import { createTagModule } from "../modules/tags/tag.module";
 import { createUsefullLinkCategoryModule } from "../modules/useful-link-categories/usefullLinkCategory.module";
 import { createUsefullLinkModule } from "../modules/useful-links/usefullLink.module";
+import { createUserLabelModule } from "../modules/user-labels/module";
 import { createUserModule } from "../modules/users/user.module";
 import { createWorkspaceArticleResponseVariantModule } from "../modules/workspace-article-response-variants/module";
 import { createWorkspaceArticleModule } from "../modules/workspace-articles/workspace-article.module";
@@ -37,6 +38,10 @@ export function initContainer() {
   });
   const sessionModule = createSessionModule({
     sessionRepository: repositories.sessionRepository,
+  });
+
+  const userLabelModule = createUserLabelModule({
+    userLabelRepository: repositories.userLabelRepository,
   });
 
   const articleModule = createArticleModule({
@@ -171,6 +176,7 @@ export function initContainer() {
     admin: adminModule,
     user: userModule,
     session: sessionModule,
+    userLabel: userLabelModule,
     role: roleModule,
     tag: tagModule,
     article: articleModule,
