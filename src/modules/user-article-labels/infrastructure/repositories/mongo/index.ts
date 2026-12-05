@@ -59,4 +59,11 @@ export class UserArticleLabelRepository implements IUserArticleLabelRepository {
 
     return documents.map((document) => document.articleId.toString());
   }
+
+  async deleteByLabel(userId: string, labelId: string) {
+    await this.model.deleteMany({
+      userId,
+      labelId,
+    });
+  }
 }

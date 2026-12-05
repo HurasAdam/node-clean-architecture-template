@@ -1,11 +1,19 @@
+import { NOT_FOUND } from "../../../constants/http";
+import appAssert from "../../../utils/appAssert";
+import { IUserArticleLabelRepository } from "../../user-article-labels/domain/repository.interface";
 import { IUserLabelRepository } from "../domain/repository.interface";
 import { CreateUserLabelDto } from "../dto/add";
 import { UpdateUserLabelDto } from "../dto/update";
 
 export class UserLabelService {
   private userLabelRepository: IUserLabelRepository;
-  constructor(userLabelRepository: IUserLabelRepository) {
+  private userArticleLabelRepository: IUserArticleLabelRepository;
+  constructor(
+    userLabelRepository: IUserLabelRepository,
+    userArticleLabelRepository: IUserArticleLabelRepository,
+  ) {
     this.userLabelRepository = userLabelRepository;
+    this.userArticleLabelRepository = userArticleLabelRepository;
   }
 
   add(userId: string, payload: CreateUserLabelDto) {
@@ -20,7 +28,16 @@ export class UserLabelService {
     return this.userLabelRepository.updateOne(userId, labelId, payload);
   }
 
-  deleteOne(userId: string, labelId: string) {
-    return this.userLabelRepository.deleteOne(userId, labelId);
+  async deleteOne(userId: string, labelId: string) {
+    const deletedLabel = await this.userLabelRepository.deleteOne(
+      userId,
+      labelId,
+    );
+
+    appAssert(deletedLabel, NOT_FOUND, "User label not found");
+
+    await this.userArticleLabelRepository.deleteByLabel(userId, labelId);
+
+    return deletedLabel;
   }
 }

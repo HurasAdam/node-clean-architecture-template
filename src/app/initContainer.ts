@@ -43,6 +43,7 @@ export function initContainer() {
 
   const userLabelModule = createUserLabelModule({
     userLabelRepository: repositories.userLabelRepository,
+    userArticleLabelRepository: repositories.userArticleLabelRepository,
   });
 
   const userArticleLabelModule = createUserArticleLabelModule({

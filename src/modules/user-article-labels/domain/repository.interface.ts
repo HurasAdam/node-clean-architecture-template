@@ -13,4 +13,6 @@ export interface IUserArticleLabelRepository {
   ) => Promise<UserArticleLabelEntity | null>;
 
   findArticleIdsByLabel: (userId: string, labelId: string) => Promise<string[]>;
+
+  deleteByLabel: (userId: string, labelId: string) => Promise<void>;
 }
