@@ -101,7 +101,10 @@ export class ArticleController {
 
   find = catchErrors(async (req, res) => {
     const filters = findArticleDto.parse(req.query);
-    const serviceResponse = await this.service.find(filters);
+    const { userId: currentUser } = req;
+
+    const serviceResponse = await this.service.find(filters, currentUser);
+
     return res.status(OK).json(serviceResponse);
   });
 

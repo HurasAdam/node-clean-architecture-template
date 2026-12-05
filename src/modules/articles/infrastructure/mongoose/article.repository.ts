@@ -164,6 +164,12 @@ export class ArticleRepository implements IArticleRepository {
       };
     }
 
+    if (criteria.articleIds !== undefined) {
+      query._id = {
+        $in: criteria.articleIds,
+      };
+    }
+
     if (filters.search) {
       const escapedSearch = filters.search.replace(
         /[.*+?^${}()|[\]\\]/g,
@@ -203,6 +209,7 @@ export class ArticleRepository implements IArticleRepository {
       total,
     };
   }
+
   async findOne(id: string) {
     const doc = await this.model.findById(id);
     if (!doc) return null;

@@ -38,6 +38,11 @@ const userArticleLabelSchema = new Schema<UserArticleLabelDocument>(
 );
 
 userArticleLabelSchema.index({ userId: 1, articleId: 1 }, { unique: true });
+userArticleLabelSchema.index({
+  userId: 1,
+  labelId: 1,
+  articleId: 1,
+});
 
 export const UserArticleLabelModel = model<UserArticleLabelDocument>(
   "UserArticleLabel",

@@ -11,4 +11,6 @@ export interface IUserArticleLabelRepository {
     userId: string,
     articleId: string,
   ) => Promise<UserArticleLabelEntity | null>;
+
+  findArticleIdsByLabel: (userId: string, labelId: string) => Promise<string[]>;
 }

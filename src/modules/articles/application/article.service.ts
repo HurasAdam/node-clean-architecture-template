@@ -15,6 +15,8 @@ import { IArticleResponseVariantRepository } from "../../articleResponseVariants
 import { IProductCategoryRepository } from "../../product-categories/domain/product-category.repository.interface";
 import { IProductRepository } from "../../products/domain/product.repository.interface";
 import { ITagRepository } from "../../tags/domain/tag.repository.interface";
+import { IUserArticleLabelRepository } from "../../user-article-labels/domain/repository.interface";
+import { IUserLabelRepository } from "../../user-labels/domain/repository.interface";
 import { IUserRepository } from "../../users/domain/user.repository.interface";
 import { ArticleFindCriteria } from "../domain/article-find-criteria.interface";
 import { IArticleRepository } from "../domain/article.repository.interface";
@@ -34,6 +36,8 @@ export class ArticleService {
   private productCategoryRepository: IProductCategoryRepository;
   private tagRepository: ITagRepository;
   private userRepository: IUserRepository;
+  private userLabelRepository: IUserLabelRepository;
+  private userArticleLabelRepository: IUserArticleLabelRepository;
   constructor(
     articleRepository: IArticleRepository,
     articleResponseVariantRepository: IArticleResponseVariantRepository,
@@ -42,6 +46,8 @@ export class ArticleService {
     productCategoryRepository: IProductCategoryRepository,
     tagRepository: ITagRepository,
     userRepository: IUserRepository,
+    userLabelRepository: IUserLabelRepository,
+    userArticleLabelRepository: IUserArticleLabelRepository,
   ) {
     this.articleRepository = articleRepository;
     this.articleResponseVariantRepository = articleResponseVariantRepository;
@@ -50,6 +56,8 @@ export class ArticleService {
     this.productCategoryRepository = productCategoryRepository;
     this.tagRepository = tagRepository;
     this.userRepository = userRepository;
+    this.userLabelRepository = userLabelRepository;
+    this.userArticleLabelRepository = userArticleLabelRepository;
   }
 
   private async findArticles(
@@ -412,8 +420,6 @@ export class ArticleService {
 
     const reviewNote = payload.reviewNote;
 
-    console.log(reviewNote);
-
     appAssert(reviewNote.length > 0, BAD_REQUEST, "Review note is required");
 
     return this.articleRepository.requestChanges(
@@ -716,10 +722,27 @@ export class ArticleService {
     return updatedArticle;
   }
 
-  async find(filters: FindArticleDto) {
+  async find(filters: FindArticleDto, currentUser: string) {
+    let articleIds: string[] | undefined;
+
+    if (filters.userLabelId) {
+      const label = await this.userLabelRepository.findById(
+        currentUser,
+        filters.userLabelId,
+      );
+
+      appAssert(label, NOT_FOUND, "User label not found");
+
+      articleIds = await this.userArticleLabelRepository.findArticleIdsByLabel(
+        currentUser,
+        filters.userLabelId,
+      );
+    }
+
     return this.findArticles(filters, {
       publicationStatus: "PUBLISHED",
       excludedReviewStatuses: ["DRAFT", "CHANGES_REQUESTED"],
+      ...(articleIds !== undefined ? { articleIds } : {}),
     });
   }
 

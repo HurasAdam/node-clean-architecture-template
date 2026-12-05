@@ -59,6 +59,8 @@ export function initContainer() {
     productCategoryRepository: repositories.productCategoryRepository,
     tagRepository: repositories.tagRepository,
     userRepository: repositories.userRepository,
+    userLabelRepository: repositories.userLabelRepository,
+    userArticleLabelRepository: repositories.userArticleLabelRepository,
   });
 
   const articleAuditLogModule = createArticleAuditLogModule({

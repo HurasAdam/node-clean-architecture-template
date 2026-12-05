@@ -50,4 +50,13 @@ export class UserArticleLabelRepository implements IUserArticleLabelRepository {
     if (!document) return null;
     return this.toDomain(document);
   }
+
+  async findArticleIdsByLabel(userId: string, labelId: string) {
+    const documents = await this.model
+      .find({ userId, labelId })
+      .select("articleId")
+      .lean();
+
+    return documents.map((document) => document.articleId.toString());
+  }
 }

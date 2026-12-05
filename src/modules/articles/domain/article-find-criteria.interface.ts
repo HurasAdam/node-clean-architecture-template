@@ -5,4 +5,5 @@ export interface ArticleFindCriteria {
   reviewStatuses?: ArticleReviewStatus[];
   excludedReviewStatuses?: ArticleReviewStatus[];
   lastVerifiedBefore?: Date;
+  articleIds?: string[];
 }
