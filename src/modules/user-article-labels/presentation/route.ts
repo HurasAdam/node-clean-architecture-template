@@ -9,7 +9,12 @@ import { Container } from "../../../app/initContainer";
 export const createUserArticleLabelRoutes = (container: Container) => {
   const router = Router();
 
-  router.post("/", container.userArticleLabel.controller.add);
+  router.put("/", container.userArticleLabel.controller.setUserArticleLabel);
+
+  router.get(
+    "/:articleId",
+    container.userArticleLabel.controller.findByArticleId,
+  );
 
   return router;
 };

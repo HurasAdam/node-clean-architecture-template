@@ -40,6 +40,14 @@ export class UserLabelRepository implements IUserLabelRepository {
     return docs.map((doc) => this.toDomain(doc));
   }
 
+  async findById(userId: string, labelId: string) {
+    const document = await this.model.findOne({ _id: labelId, userId }).lean();
+
+    if (!document) return null;
+
+    return this.toDomain(document);
+  }
+
   async updateOne(
     userId: string,
     labelId: string,

@@ -1,4 +1,5 @@
 import { Model } from "mongoose";
+import { UserArticleLabelEntity } from "../../../domain/entity";
 import { IUserArticleLabelRepository } from "../../../domain/repository.interface";
 import { CreateUserArticleLabelDto } from "../../../dto/add";
 import { UserArticleLabelDocument } from "../../models/mongo";
@@ -10,7 +11,43 @@ export class UserArticleLabelRepository implements IUserArticleLabelRepository {
     this.model = model;
   }
 
-  async add(userId: string, payload: CreateUserArticleLabelDto) {
-    await this.model.create({ ...payload, userId });
+  toDomain(document: UserArticleLabelDocument) {
+    return new UserArticleLabelEntity(
+      document._id.toString(),
+      document.userId.toString(),
+      document.articleId.toString(),
+      document.labelId.toString(),
+    );
+  }
+
+  async setLabel(userId: string, payload: CreateUserArticleLabelDto) {
+    const document = await this.model.findOneAndUpdate(
+      {
+        userId,
+        articleId: payload.articleId,
+      },
+      {
+        $set: {
+          labelId: payload.labelId,
+        },
+        $setOnInsert: {
+          userId,
+          articleId: payload.articleId,
+        },
+      },
+      {
+        new: true,
+        upsert: true,
+        runValidators: true,
+      },
+    );
+
+    return this.toDomain(document);
+  }
+
+  async findByArticleId(userId: string, articleId: string) {
+    const document = await this.model.findOne({ userId, articleId });
+    if (!document) return null;
+    return this.toDomain(document);
   }
 }

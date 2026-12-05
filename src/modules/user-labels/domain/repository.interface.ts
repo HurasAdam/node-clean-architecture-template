@@ -9,6 +9,11 @@ export interface IUserLabelRepository {
   ) => Promise<UserLabelEntity>;
   findMyLabels: (userId: string) => Promise<unknown>;
 
+  findById: (
+    userId: string,
+    labelId: string,
+  ) => Promise<UserLabelEntity | null>;
+
   updateOne: (
     userId: string,
     labelId: string,
