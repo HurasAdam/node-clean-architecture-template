@@ -11,6 +11,8 @@ export const createUserLabelRoutes = (container: Container) => {
 
   router.get("/", container.userLabel.controller.findMyLabels);
   router.post("/", container.userLabel.controller.add);
+  router.patch("/:labelId", container.userLabel.controller.updateOne);
+  router.delete("/:labelId", container.userLabel.controller.deleteOne);
 
   return router;
 };

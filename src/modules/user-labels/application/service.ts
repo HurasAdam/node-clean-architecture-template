@@ -14,4 +14,12 @@ export class UserLabelService {
   findMyLabels(userId: string) {
     return this.userLabelRepository.findMyLabels(userId);
   }
+
+  updateOne(userId: string, labelId: string, payload: unknown) {
+    return this.userLabelRepository.updateOne(userId, labelId, payload);
+  }
+
+  deleteOne(userId: string, labelId: string) {
+    return this.userLabelRepository.deleteOne(userId, labelId);
+  }
 }
