@@ -12,6 +12,7 @@ import { ISessionRepository } from "../../modules/sessions/domain/session.reposi
 import { ITagRepository } from "../../modules/tags/domain/tag.repository.interface";
 import { IUsefullLinkCategoryRepository } from "../../modules/useful-link-categories/domain/usefullLinkCategory.repository.interface";
 import { IUsefullLinkRepository } from "../../modules/useful-links/domain/usefullLink.repository.interface";
+import { IUserArticleLabelRepository } from "../../modules/user-article-labels/domain/repository.interface";
 import { IUserLabelRepository } from "../../modules/user-labels/domain/repository.interface";
 import { IUserRepository } from "../../modules/users/domain/user.repository.interface";
 import { IWorkspaceArticleResponseVariantRepository } from "../../modules/workspace-article-response-variants/domain/repository.interface";
@@ -25,6 +26,7 @@ export interface IRepositoryProvider {
   sessionRepository: ISessionRepository;
   roleRepository: IRoleRepository;
   userLabelRepository: IUserLabelRepository;
+  userArticleLabelRepository: IUserArticleLabelRepository;
   articleRepository: IArticleRepository;
   articleResponseVariantRepository: IArticleResponseVariantRepository;
   articleAuditLogRepository: IArticleAuditLogRepository;

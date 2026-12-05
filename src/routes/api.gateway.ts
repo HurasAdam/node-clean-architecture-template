@@ -21,6 +21,7 @@ import { createSessionRoutes } from "../modules/sessions/presentation/session.ro
 import { createTagRoutes } from "../modules/tags/presentation/tag.route";
 import { createUsefullLinkCategoryRoutes } from "../modules/useful-link-categories/presentation/usefullLinkCategory.route";
 import { createUsefullLinkRoutes } from "../modules/useful-links/presentation/usefull-link.route";
+import { createUserArticleLabelRoutes } from "../modules/user-article-labels/presentation/route";
 import { createUserLabelRoutes } from "../modules/user-labels/presentation/route";
 import { createUserRoutes } from "../modules/users/presentation/user.route";
 import { createWorkspaceArticleResponseVariantRoutes } from "../modules/workspace-article-response-variants/presentation/route";
@@ -92,6 +93,15 @@ export function createApiRouter(container: Container) {
     "/user-labels",
     container.authGuard.authenticate,
     createUserLabelRoutes(container),
+  );
+
+  /**
+   * User article labels
+   */
+  router.use(
+    "/user-article-labels",
+    container.authGuard.authenticate,
+    createUserArticleLabelRoutes(container),
   );
 
   /**

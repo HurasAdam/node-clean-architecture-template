@@ -31,6 +31,8 @@ import { UsefulLinkCategoryModel } from "../../modules/useful-link-categories/in
 import { UsefullLinkCategoryRepository } from "../../modules/useful-link-categories/infrastructure/mongoose/usefullLinkCategory.repository";
 import UsefullLinkModel from "../../modules/useful-links/infrastructure/mongoose/usefullLink.model";
 import { UsefullLinkRepository } from "../../modules/useful-links/infrastructure/mongoose/usefullLink.repository";
+import { UserArticleLabelModel } from "../../modules/user-article-labels/infrastructure/models/mongo";
+import { UserArticleLabelRepository } from "../../modules/user-article-labels/infrastructure/repositories/mongo";
 import { UserLabelModel } from "../../modules/user-labels/infrastructure/models/mongo";
 import { UserLabelRepository } from "../../modules/user-labels/infrastructure/repositories/mongo";
 import UserModel from "../../modules/users/infrastructure/mongoose/user.model";
@@ -53,6 +55,9 @@ export function createMongoRepositoryProvider(): IRepositoryProvider {
     sessionRepository: new SessionRepository(SessionModel),
     roleRepository: new RoleRepository(RoleModel),
     userLabelRepository: new UserLabelRepository(UserLabelModel),
+    userArticleLabelRepository: new UserArticleLabelRepository(
+      UserArticleLabelModel,
+    ),
     articleRepository: new ArticleRepository(ArticleModel),
     articleResponseVariantRepository: new ArticleResponseVariantRepository(
       ArticleResponseVariantModel,

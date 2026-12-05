@@ -1,5 +1,6 @@
 import { IUserLabelRepository } from "../domain/repository.interface";
 import { CreateUserLabelDto } from "../dto/add";
+import { UpdateUserLabelDto } from "../dto/update";
 
 export class UserLabelService {
   private userLabelRepository: IUserLabelRepository;
@@ -15,7 +16,7 @@ export class UserLabelService {
     return this.userLabelRepository.findMyLabels(userId);
   }
 
-  updateOne(userId: string, labelId: string, payload: unknown) {
+  updateOne(userId: string, labelId: string, payload: UpdateUserLabelDto) {
     return this.userLabelRepository.updateOne(userId, labelId, payload);
   }
 
