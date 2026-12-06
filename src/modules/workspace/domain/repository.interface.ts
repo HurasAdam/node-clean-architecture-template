@@ -4,7 +4,7 @@ import { WorkspaceEntity } from "./workspace.entity";
 
 export interface IWorkspaceRepository {
   add: (userId: string, payload: AddWorkspaceDto) => Promise<WorkspaceEntity>;
-  find: () => Promise<unknown>;
+  find: () => Promise<WorkspaceEntity[]>;
   findOne: (id: string) => Promise<WorkspaceEntity | null>;
   updateOne: (
     id: string,

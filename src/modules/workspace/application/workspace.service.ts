@@ -1,6 +1,7 @@
 import { FORBIDDEN, NOT_FOUND } from "../../../constants/http";
 import appAssert from "../../../utils/appAssert";
 import { IUserRepository } from "../../users/domain/user.repository.interface";
+import { IWorkspaceArticleRepository } from "../../workspace-articles/domain/repository.interface";
 import {
   DEFAULT_MEMBER_PERMISSIONS,
   OWNER_PERMISSIONS,
@@ -13,15 +14,18 @@ import { UpdateWorkspaceDto } from "../dto/update";
 export class WorkspaceService {
   private workspaceRepository: IWorkspaceRepository;
   private workspaceMemberRepository: IWorkspaceMemberRepository;
+  private workspaceArticleRepository: IWorkspaceArticleRepository;
   private userRepository: IUserRepository;
 
   constructor(
     workspaceRepository: IWorkspaceRepository,
     workspaceMemberRepository: IWorkspaceMemberRepository,
+    workspaceArticleRepository: IWorkspaceArticleRepository,
     userRepository: IUserRepository,
   ) {
     this.workspaceRepository = workspaceRepository;
     this.workspaceMemberRepository = workspaceMemberRepository;
+    this.workspaceArticleRepository = workspaceArticleRepository;
     this.userRepository = userRepository;
   }
 
@@ -67,10 +71,34 @@ export class WorkspaceService {
     };
   }
 
-  find() {
-    return this.workspaceRepository.find();
-  }
+  async find() {
+    const workspaces = await this.workspaceRepository.find();
 
+    const [counts, owners] = await Promise.all([
+      this.workspaceArticleRepository.countByWorkspaces(
+        workspaces.map((workspace) => workspace.id),
+      ),
+      this.userRepository.findByIds([
+        ...new Set(workspaces.map((workspace) => workspace.owner)),
+      ]),
+    ]);
+
+    const countsMap = new Map(
+      counts.map((item) => [item.workspaceId, item.articlesCount]),
+    );
+
+    const ownersMap = new Map(owners.map((owner) => [owner.id, owner]));
+
+    return workspaces.map(({ inviteCode, ...workspace }) => {
+      const owner = ownersMap.get(workspace.owner);
+
+      return {
+        ...workspace,
+        owner: owner ? { name: owner.name, surname: owner.surname } : null,
+        articlesCount: countsMap.get(workspace.id) ?? 0,
+      };
+    });
+  }
   async findOne(workspaceId: string, userId: string) {
     const workspace = await this.workspaceRepository.findOne(workspaceId);
     appAssert(workspace, NOT_FOUND, "Workspace not found");

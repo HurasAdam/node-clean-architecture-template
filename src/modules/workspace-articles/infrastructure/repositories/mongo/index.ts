@@ -1,4 +1,4 @@
-import { Model } from "mongoose";
+import { Model, Types } from "mongoose";
 import { IWorkspaceArticleRepository } from "../../../domain/repository.interface";
 import { WorkspaceArticleEntity } from "../../../domain/workspace-folder.entity";
 import { UpdateWorkspaceArticleDto } from "../../../dto/update";
@@ -100,6 +100,30 @@ export class WorkspaceArticleRepository implements IWorkspaceArticleRepository {
     });
   }
 
+  async countByWorkspaces(workspaceIds: string[]) {
+    if (workspaceIds.length === 0) return [];
+
+    const results = await this.model.aggregate([
+      {
+        $match: {
+          workspaceId: {
+            $in: workspaceIds.map((id) => new Types.ObjectId(id)),
+          },
+        },
+      },
+      {
+        $group: {
+          _id: "$workspaceId",
+          articlesCount: { $sum: 1 },
+        },
+      },
+    ]);
+
+    return results.map((result) => ({
+      workspaceId: result._id.toString(),
+      articlesCount: result.articlesCount,
+    }));
+  }
   async updateOne(
     articleId: string,
     payload: UpdateWorkspaceArticleDto,

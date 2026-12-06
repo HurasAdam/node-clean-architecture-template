@@ -28,6 +28,10 @@ export interface IWorkspaceArticleRepository {
 
   countByFolder(workspaceId: string, folderId: string): Promise<number>;
 
+  countByWorkspaces: (
+    workspaceIds: string[],
+  ) => Promise<{ workspaceId: string; articlesCount: number }[]>;
+
   updateOne(
     articleId: string,
     payload: UpdateWorkspaceArticleDto,

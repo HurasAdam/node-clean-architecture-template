@@ -110,6 +110,7 @@ export function initContainer() {
   const workspaceModule = createWorkspaceModule({
     workspaceRepository: repositories.workspaceRepository,
     workspaceMemberRepository: repositories.workspaceMemberRepository,
+    workspaceArticleRepository: repositories.workspaceArticleRepository,
     userRepository: repositories.userRepository,
   });
 
