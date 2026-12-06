@@ -60,4 +60,19 @@ export class UserArticleLabelService {
       },
     };
   }
+
+  async removeUserArticleLabel(userId: string, userArticleLabelId: string) {
+    const isRemoved =
+      await this.userArticleLabelRepository.removeUserArticleLabel(
+        userId,
+        userArticleLabelId,
+      );
+
+    appAssert(
+      isRemoved,
+      NOT_FOUND,
+      "User article label not found",
+      AppErrorCode.NotFound,
+    );
+  }
 }

@@ -16,5 +16,10 @@ export const createUserArticleLabelRoutes = (container: Container) => {
     container.userArticleLabel.controller.findByArticleId,
   );
 
+  router.delete(
+    "/:userArticleLabelId",
+    container.userArticleLabel.controller.removeUserArticleLabel,
+  );
+
   return router;
 };

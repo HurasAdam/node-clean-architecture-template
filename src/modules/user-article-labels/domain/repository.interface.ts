@@ -15,4 +15,9 @@ export interface IUserArticleLabelRepository {
   findArticleIdsByLabel: (userId: string, labelId: string) => Promise<string[]>;
 
   deleteByLabel: (userId: string, labelId: string) => Promise<void>;
+
+  removeUserArticleLabel: (
+    userId: string,
+    userArticleLabelId: string,
+  ) => Promise<boolean>;
 }

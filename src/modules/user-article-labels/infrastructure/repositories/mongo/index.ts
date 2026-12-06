@@ -66,4 +66,16 @@ export class UserArticleLabelRepository implements IUserArticleLabelRepository {
       labelId,
     });
   }
+
+  async removeUserArticleLabel(
+    userId: string,
+    userArticleLabelId: string,
+  ): Promise<boolean> {
+    const result = await this.model.findOneAndDelete({
+      _id: userArticleLabelId,
+      userId,
+    });
+
+    return result !== null;
+  }
 }

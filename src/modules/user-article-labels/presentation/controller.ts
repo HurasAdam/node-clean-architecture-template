@@ -29,4 +29,16 @@ export class UserArticleLabelController {
 
     return res.status(OK).json(serviceResponse);
   });
+
+  removeUserArticleLabel = catchErrors(async (req, res) => {
+    const { userArticleLabelId } = req.params;
+    const { userId } = req;
+
+    await this.userArticleLabelService.removeUserArticleLabel(
+      userId,
+      userArticleLabelId,
+    );
+
+    return res.sendStatus(OK);
+  });
 }
