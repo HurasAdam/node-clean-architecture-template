@@ -12,6 +12,7 @@ import { createAuthModule } from "../modules/auth/auth.module";
 import { createContactRegistryModule } from "../modules/contactRegistry/module";
 import { createFaqItemModule } from "../modules/faq-item/module";
 import { createFaqModule } from "../modules/faqs/module";
+import { createJstProjectModule } from "../modules/jst-projects/module";
 import { createProductCategoryModule } from "../modules/product-categories/product-category.module";
 import { createProductTopicModule } from "../modules/product-topics/product-topic.module";
 import { createProductModule } from "../modules/products/product.module";
@@ -157,6 +158,10 @@ export function initContainer() {
     faqItemRepository: repositories.faqItemRepository,
   });
 
+  const jstProjectModule = createJstProjectModule({
+    jstProjectRepository: repositories.jstProjectRepository,
+  });
+
   //
   const authModule = createAuthModule({
     userRepository: repositories.userRepository,
@@ -206,6 +211,7 @@ export function initContainer() {
     workspaceArticleResponseVariant: workspaceArticleResponseVariantModule,
     faq: faqModule,
     faqItem: faqItemModule,
+    jstProject: jstProjectModule,
   };
 }
 

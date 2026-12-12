@@ -13,6 +13,7 @@ import { createAuthRoutes } from "../modules/auth/presentation/auth.route";
 import { createContactRegistryRoutes } from "../modules/contactRegistry/presentation/route";
 import { createFaqItemRoutes } from "../modules/faq-item/presentation/route";
 import { createFaqRoutes } from "../modules/faqs/presentation/routes";
+import { createJstProjectRoute } from "../modules/jst-projects/presentation/route";
 import { createProductCategoryRoutes } from "../modules/product-categories/presentation/product-category.route";
 import { createProductTopicRoutes } from "../modules/product-topics/presentation/product-topic.route";
 import { createProductRoutes } from "../modules/products/presentation/product.route";
@@ -232,6 +233,16 @@ export function createApiRouter(container: Container) {
     "/usefull-link-categories",
     container.authGuard.authenticate,
     createUsefullLinkCategoryRoutes(container),
+  );
+
+  /**
+   * Jst projects
+   */
+
+  router.use(
+    "/jst-projects",
+    container.authGuard.authenticate,
+    createJstProjectRoute(container),
   );
 
   /**

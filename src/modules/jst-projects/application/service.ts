@@ -1,0 +1,63 @@
+import { CONFLICT, NOT_FOUND } from "../../../constants/http";
+import appAssert from "../../../utils/appAssert";
+import { IJstProjectRepository } from "../domain/repository.interface";
+import { AddJstProjectDto } from "../dto/add";
+import { UpdateJstProjectNameDto } from "../dto/update-name.dto";
+
+export class JstProjectService {
+  private jstProjectRepository: IJstProjectRepository;
+
+  constructor(jstProjectRepository: IJstProjectRepository) {
+    this.jstProjectRepository = jstProjectRepository;
+  }
+
+  async add(currentUserId: string, payload: AddJstProjectDto) {
+    const projectExists = await this.jstProjectRepository.existsByName(
+      payload.name,
+    );
+
+    appAssert(
+      !projectExists,
+      CONFLICT,
+      "JST project with this name already exists",
+    );
+
+    return this.jstProjectRepository.add(currentUserId, payload);
+  }
+
+  async find() {
+    return this.jstProjectRepository.find();
+  }
+
+  async findOne(projectId: string) {
+    return this.jstProjectRepository.findOne(projectId);
+  }
+
+  async toggleStatus(projectId: string) {
+    const jstProject = await this.jstProjectRepository.findOne(projectId);
+
+    appAssert(jstProject, NOT_FOUND, "JST Project not found.");
+
+    const newStatus = !jstProject.isPublic;
+
+    return this.jstProjectRepository.updateStatus(projectId, newStatus);
+  }
+
+  async updateName(projectId: string, payload: UpdateJstProjectNameDto) {
+    const existingJstProject =
+      await this.jstProjectRepository.findOne(projectId);
+    appAssert(existingJstProject, NOT_FOUND, "JST Project Not found");
+
+    const jstProjectWithSameName = await this.jstProjectRepository.findByName(
+      payload.name,
+    );
+
+    appAssert(
+      !jstProjectWithSameName || jstProjectWithSameName.id === projectId,
+      CONFLICT,
+      "JST Project with this name already exists.",
+    );
+
+    return this.jstProjectRepository.updateName(projectId, payload);
+  }
+}

@@ -1,0 +1,22 @@
+import { Router } from "express";
+import { Container } from "../../../app/initContainer";
+
+/**
+ * prefix
+ * /jst-projects
+ */
+
+export const createJstProjectRoute = (container: Container) => {
+  const router = Router();
+
+  router.post("/", container.jstProject.controller.add);
+  router.get("/", container.jstProject.controller.find);
+  router.get("/:projectId", container.jstProject.controller.findOne);
+  router.patch("/:projectId/name", container.jstProject.controller.updateName);
+  router.patch(
+    "/:projectId/toggle-status",
+    container.jstProject.controller.toggleStatus,
+  );
+
+  return router;
+};
