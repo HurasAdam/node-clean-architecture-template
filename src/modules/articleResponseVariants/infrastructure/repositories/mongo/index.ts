@@ -1,4 +1,4 @@
-import { Model } from "mongoose";
+import { Model, Types } from "mongoose";
 import { ArticleResponseVariantEntity } from "../../../domain/entity";
 import { IArticleResponseVariantRepository } from "../../../domain/repository.interface";
 import { ArticleResponseVariantDocument } from "../../models/mongo";
@@ -111,5 +111,36 @@ export class ArticleResponseVariantRepository implements IArticleResponseVariant
 
   async deleteOne(variantId: string): Promise<void> {
     await this.model.findByIdAndDelete(variantId);
+  }
+
+  async countVariantsByArticleIds(
+    articleIds: string[],
+  ): Promise<{ articleId: string; count: number }[]> {
+    if (articleIds.length === 0) return [];
+
+    const result = await this.model.aggregate([
+      {
+        $match: {
+          articleId: {
+            $in: articleIds.map((id) => new Types.ObjectId(id)),
+          },
+        },
+      },
+      {
+        $group: {
+          _id: "$articleId",
+          count: { $sum: 1 },
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          articleId: { $toString: "$_id" },
+          count: 1,
+        },
+      },
+    ]);
+
+    return result as { articleId: string; count: number }[];
   }
 }

@@ -84,11 +84,15 @@ export class ArticleService {
 
     const tagIds = [...new Set(articles.flatMap((article) => article.tags))];
 
-    const [products, categories, tags] = await Promise.all([
-      this.productRepository.findByIds(productIds),
-      this.productCategoryRepository.findByIds(categoryIds),
-      this.tagRepository.findByIds(tagIds),
-    ]);
+    const [products, categories, tags, responseVariantCounts] =
+      await Promise.all([
+        this.productRepository.findByIds(productIds),
+        this.productCategoryRepository.findByIds(categoryIds),
+        this.tagRepository.findByIds(tagIds),
+        this.articleResponseVariantRepository.countVariantsByArticleIds(
+          articles.map((article) => article.id),
+        ),
+      ]);
 
     const productsMap = new Map(
       products.map((product) => [
@@ -120,6 +124,10 @@ export class ArticleService {
       ]),
     );
 
+    const responseVariantCountsMap = new Map(
+      responseVariantCounts.map(({ articleId, count }) => [articleId, count]),
+    );
+
     const data: ArticleListItem[] = articles.map((article) => ({
       id: article.id,
       title: article.title,
@@ -130,6 +138,7 @@ export class ArticleService {
       tags: article.tags
         .map((tagId) => tagsMap.get(tagId))
         .filter((tag) => tag !== undefined),
+      responseVariantsCount: responseVariantCountsMap.get(article.id) ?? 0,
       importantMarker: article.importantMarker,
       createdAt: article.createdAt,
       createdBy: article.createdBy,

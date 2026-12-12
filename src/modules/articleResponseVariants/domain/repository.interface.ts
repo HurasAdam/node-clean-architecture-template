@@ -32,4 +32,8 @@ export interface IArticleResponseVariantRepository {
     },
   ) => Promise<ArticleResponseVariantEntity | null>;
   deleteOne: (variantId: string) => Promise<void>;
+
+  countVariantsByArticleIds: (
+    articleIds: string[],
+  ) => Promise<{ articleId: string; count: number }[]>;
 }

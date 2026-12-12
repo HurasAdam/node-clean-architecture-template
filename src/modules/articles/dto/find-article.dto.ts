@@ -35,6 +35,7 @@ export interface ArticleListItem {
     id: string;
     name: string;
   }[];
+  responseVariantsCount: number;
   importantMarker: ImportantMarker | null;
   createdAt: Date;
   createdBy: string;
