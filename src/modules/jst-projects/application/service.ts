@@ -2,7 +2,9 @@ import { CONFLICT, NOT_FOUND } from "../../../constants/http";
 import appAssert from "../../../utils/appAssert";
 import { IJstProjectRepository } from "../domain/repository.interface";
 import { AddJstProjectDto } from "../dto/add";
+import { UpdateJstProjectDescriptionDto } from "../dto/update-description";
 import { UpdateJstProjectNameDto } from "../dto/update-name.dto";
+import { UpdateJstProjectServiceUrlDto } from "../dto/update-service-url.dto";
 
 export class JstProjectService {
   private jstProjectRepository: IJstProjectRepository;
@@ -59,5 +61,26 @@ export class JstProjectService {
     );
 
     return this.jstProjectRepository.updateName(projectId, payload);
+  }
+
+  async updateDescription(
+    projectId: string,
+    payload: UpdateJstProjectDescriptionDto,
+  ) {
+    const existingJstProject =
+      await this.jstProjectRepository.findOne(projectId);
+    appAssert(existingJstProject, NOT_FOUND, "JST Project Not found");
+
+    return this.jstProjectRepository.updateDescription(projectId, payload);
+  }
+
+  async updateServiceUrl(
+    projectId: string,
+    payload: UpdateJstProjectServiceUrlDto,
+  ) {
+    const existingJstProject =
+      await this.jstProjectRepository.findOne(projectId);
+    appAssert(existingJstProject, NOT_FOUND, "JST Project Not found");
+    return this.jstProjectRepository.updateServiceUrl(projectId, payload);
   }
 }

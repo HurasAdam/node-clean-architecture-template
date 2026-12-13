@@ -14,6 +14,15 @@ export const createJstProjectRoute = (container: Container) => {
   router.get("/:projectId", container.jstProject.controller.findOne);
   router.patch("/:projectId/name", container.jstProject.controller.updateName);
   router.patch(
+    "/:projectId/description",
+    container.jstProject.controller.updateDescription,
+  );
+
+  router.patch(
+    "/:projectId/service-url",
+    container.jstProject.controller.updateServiceUrl,
+  );
+  router.patch(
     "/:projectId/toggle-status",
     container.jstProject.controller.toggleStatus,
   );

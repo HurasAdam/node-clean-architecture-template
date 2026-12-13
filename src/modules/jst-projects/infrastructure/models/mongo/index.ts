@@ -9,6 +9,7 @@ export interface JstProjectDocument {
   _id: Types.ObjectId;
   name: string;
   description: string;
+  serviceUrl: string;
   isPublic: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -23,6 +24,11 @@ const jstProjectSchema = new Schema<JstProjectDocument>(
       trim: true,
     },
     description: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    serviceUrl: {
       type: String,
       required: true,
       trim: true,

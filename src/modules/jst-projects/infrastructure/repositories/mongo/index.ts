@@ -2,7 +2,9 @@ import { Model } from "mongoose";
 import { JstProjectEntity } from "../../../domain/entity";
 import { IJstProjectRepository } from "../../../domain/repository.interface";
 import { AddJstProjectDto } from "../../../dto/add";
+import { UpdateJstProjectDescriptionDto } from "../../../dto/update-description";
 import { UpdateJstProjectNameDto } from "../../../dto/update-name.dto";
+import { UpdateJstProjectServiceUrlDto } from "../../../dto/update-service-url.dto";
 import { JstProjectDocument } from "../../models/mongo";
 
 export class JstProjectRepository implements IJstProjectRepository {
@@ -16,6 +18,7 @@ export class JstProjectRepository implements IJstProjectRepository {
       document._id.toString(),
       document.name,
       document.description,
+      document.serviceUrl,
       document.isPublic,
       document.createdAt,
     );
@@ -74,6 +77,40 @@ export class JstProjectRepository implements IJstProjectRepository {
       {
         $set: {
           name: payload.name,
+        },
+      },
+      { new: true, runValidators: true },
+    );
+
+    return doc ? this.toDomain(doc) : null;
+  }
+
+  async updateDescription(
+    projectId: string,
+    payload: UpdateJstProjectDescriptionDto,
+  ): Promise<JstProjectEntity | null> {
+    const doc = await this.model.findByIdAndUpdate(
+      projectId,
+      {
+        $set: {
+          description: payload.description,
+        },
+      },
+      { new: true, runValidators: true },
+    );
+
+    return doc ? this.toDomain(doc) : null;
+  }
+
+  async updateServiceUrl(
+    projectId: string,
+    payload: UpdateJstProjectServiceUrlDto,
+  ): Promise<JstProjectEntity | null> {
+    const doc = await this.model.findByIdAndUpdate(
+      projectId,
+      {
+        $set: {
+          serviceUrl: payload.serviceUrl,
         },
       },
       { new: true, runValidators: true },

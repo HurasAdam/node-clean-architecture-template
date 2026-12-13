@@ -2,7 +2,9 @@ import { CREATED, NO_CONTENT, OK } from "../../../constants/http";
 import catchErrors from "../../../utils/catchErrors";
 import { JstProjectService } from "../application/service";
 import { addJstProjectDto } from "../dto/add";
+import { updateJstProjectDescriptionDto } from "../dto/update-description";
 import { updateJstProjectNameDto } from "../dto/update-name.dto";
+import { updateJstProjectServiceUrlDto } from "../dto/update-service-url.dto";
 
 export class JstProjectController {
   private jstProjectService: JstProjectService;
@@ -42,6 +44,20 @@ export class JstProjectController {
     const { projectId } = req.params;
     const payload = updateJstProjectNameDto.parse(req.body);
     await this.jstProjectService.updateName(projectId, payload);
+    return res.sendStatus(NO_CONTENT);
+  });
+
+  updateDescription = catchErrors(async (req, res) => {
+    const { projectId } = req.params;
+    const payload = updateJstProjectDescriptionDto.parse(req.body);
+    await this.jstProjectService.updateDescription(projectId, payload);
+    return res.sendStatus(NO_CONTENT);
+  });
+
+  updateServiceUrl = catchErrors(async (req, res) => {
+    const { projectId } = req.params;
+    const payload = updateJstProjectServiceUrlDto.parse(req.body);
+    await this.jstProjectService.updateServiceUrl(projectId, payload);
     return res.sendStatus(NO_CONTENT);
   });
 }
