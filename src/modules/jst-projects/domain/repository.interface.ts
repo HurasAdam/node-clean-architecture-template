@@ -32,4 +32,6 @@ export interface IJstProjectRepository {
     projectId: string,
     payload: UpdateJstProjectServiceUrlDto,
   ) => Promise<JstProjectEntity | null>;
+
+  deleteOne: (projectId: string) => Promise<JstProjectEntity | null>;
 }

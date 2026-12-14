@@ -60,4 +60,11 @@ export class JstProjectController {
     await this.jstProjectService.updateServiceUrl(projectId, payload);
     return res.sendStatus(NO_CONTENT);
   });
+
+  deleteOne = catchErrors(async (req, res) => {
+    const { projectId } = req.params;
+
+    await this.jstProjectService.deleteOne(projectId);
+    return res.sendStatus(NO_CONTENT);
+  });
 }

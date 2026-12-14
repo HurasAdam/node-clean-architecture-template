@@ -27,5 +27,7 @@ export const createJstProjectRoute = (container: Container) => {
     container.jstProject.controller.toggleStatus,
   );
 
+  router.delete("/:projectId", container.jstProject.controller.deleteOne);
+
   return router;
 };

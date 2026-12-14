@@ -118,4 +118,10 @@ export class JstProjectRepository implements IJstProjectRepository {
 
     return doc ? this.toDomain(doc) : null;
   }
+
+  async deleteOne(projectId: string): Promise<JstProjectEntity | null> {
+    const doc = await this.model.findByIdAndDelete(projectId);
+    if (!doc) return null;
+    return this.toDomain(doc);
+  }
 }

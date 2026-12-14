@@ -83,4 +83,11 @@ export class JstProjectService {
     appAssert(existingJstProject, NOT_FOUND, "JST Project Not found");
     return this.jstProjectRepository.updateServiceUrl(projectId, payload);
   }
+
+  async deleteOne(projectId: string) {
+    const existingJstProject =
+      await this.jstProjectRepository.findOne(projectId);
+    appAssert(existingJstProject, NOT_FOUND, "JST Project Not found");
+    return this.jstProjectRepository.deleteOne(projectId);
+  }
 }
