@@ -10,7 +10,7 @@ export const createJstSchoolRoutes = (container: Container) => {
   const router = Router();
 
   router.post("/", container.jstSchool.controller.add);
-  //   router.get("/", container.jstSchool.controller.find);
+  router.patch("/:schoolId", container.jstSchool.controller.updateOne);
 
   return router;
 };

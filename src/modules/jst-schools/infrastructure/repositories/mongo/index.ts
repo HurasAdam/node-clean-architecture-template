@@ -2,6 +2,7 @@ import { Model } from "mongoose";
 import { JstSchoolEntity } from "../../../domain/entity";
 import { IJstSchoolRepository } from "../../../domain/repository.interface";
 import { AddJstSchoolDto } from "../../../dto/add";
+import { UpdateJstSchoolDto } from "../../../dto/update";
 import { JstSchoolDocument } from "../../models/mongo";
 
 export class JstSchoolRepository implements IJstSchoolRepository {
@@ -35,5 +36,23 @@ export class JstSchoolRepository implements IJstSchoolRepository {
       .sort({ name: 1 });
 
     return docs.map((doc) => this.toDomain(doc));
+  }
+
+  async findOne(schoolId: string): Promise<JstSchoolEntity | null> {
+    const doc = await this.model.findById(schoolId);
+    if (!doc) return null;
+    return this.toDomain(doc);
+  }
+
+  async updateOne(
+    schoolId: string,
+    payload: UpdateJstSchoolDto,
+  ): Promise<JstSchoolEntity | null> {
+    const doc = await this.model.findByIdAndUpdate(schoolId, payload, {
+      new: true,
+    });
+    if (!doc) return null;
+
+    return this.toDomain(doc);
   }
 }
