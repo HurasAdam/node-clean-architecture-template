@@ -13,6 +13,7 @@ import { createContactRegistryModule } from "../modules/contactRegistry/module";
 import { createFaqItemModule } from "../modules/faq-item/module";
 import { createFaqModule } from "../modules/faqs/module";
 import { createJstProjectModule } from "../modules/jst-projects/module";
+import { createJstSchoolModule } from "../modules/jst-schools/module";
 import { createProductCategoryModule } from "../modules/product-categories/product-category.module";
 import { createProductTopicModule } from "../modules/product-topics/product-topic.module";
 import { createProductModule } from "../modules/products/product.module";
@@ -160,6 +161,11 @@ export function initContainer() {
 
   const jstProjectModule = createJstProjectModule({
     jstProjectRepository: repositories.jstProjectRepository,
+    jstSchoolRepository: repositories.jstSchoolRepository,
+  });
+
+  const jstSchoolModule = createJstSchoolModule({
+    jstSchoolRepository: repositories.jstSchoolRepository,
   });
 
   //
@@ -212,6 +218,7 @@ export function initContainer() {
     faq: faqModule,
     faqItem: faqItemModule,
     jstProject: jstProjectModule,
+    jstSchool: jstSchoolModule,
   };
 }
 

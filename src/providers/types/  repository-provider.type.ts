@@ -5,6 +5,7 @@ import { IContactRegistryRepository } from "../../modules/contactRegistry/domain
 import { IFaqItemRepository } from "../../modules/faq-item/domain/repository.interface";
 import { IFaqRepository } from "../../modules/faqs/domain/repository.interface";
 import { IJstProjectRepository } from "../../modules/jst-projects/domain/repository.interface";
+import { IJstSchoolRepository } from "../../modules/jst-schools/domain/repository.interface";
 import { IProductCategoryRepository } from "../../modules/product-categories/domain/product-category.repository.interface";
 import { IProductTopicRepository } from "../../modules/product-topics/domain/product-topic.repository.interface";
 import { IProductRepository } from "../../modules/products/domain/product.repository.interface";
@@ -46,4 +47,5 @@ export interface IRepositoryProvider {
   faqRepository: IFaqRepository;
   faqItemRepository: IFaqItemRepository;
   jstProjectRepository: IJstProjectRepository;
+  jstSchoolRepository: IJstSchoolRepository;
 }

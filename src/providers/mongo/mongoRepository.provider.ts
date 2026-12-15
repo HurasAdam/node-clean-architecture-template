@@ -17,6 +17,8 @@ import FaqModel from "../../modules/faqs/infrastructure/models/mongo";
 import { FaqRepository } from "../../modules/faqs/infrastructure/repositories/mongo";
 import { JstProjectModel } from "../../modules/jst-projects/infrastructure/models/mongo";
 import { JstProjectRepository } from "../../modules/jst-projects/infrastructure/repositories/mongo";
+import { JstSchoolModel } from "../../modules/jst-schools/infrastructure/models/mongo";
+import { JstSchoolRepository } from "../../modules/jst-schools/infrastructure/repositories/mongo";
 import { ProductCategoryRepository } from "../../modules/product-categories/infrastructure/mongoose/product-category.repository";
 import ProductCategoryModel from "../../modules/product-categories/infrastructure/product-category.model";
 import { ProductTopicRepository } from "../../modules/product-topics/infrastructure/mongoose/product-topic.repository";
@@ -105,5 +107,7 @@ export function createMongoRepositoryProvider(): IRepositoryProvider {
     faqItemRepository: new FaqItemRepository(FaqItemModel),
 
     jstProjectRepository: new JstProjectRepository(JstProjectModel),
+
+    jstSchoolRepository: new JstSchoolRepository(JstSchoolModel),
   };
 }

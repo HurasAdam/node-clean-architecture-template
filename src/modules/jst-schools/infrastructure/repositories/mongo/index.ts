@@ -1,0 +1,39 @@
+import { Model } from "mongoose";
+import { JstSchoolEntity } from "../../../domain/entity";
+import { IJstSchoolRepository } from "../../../domain/repository.interface";
+import { AddJstSchoolDto } from "../../../dto/add";
+import { JstSchoolDocument } from "../../models/mongo";
+
+export class JstSchoolRepository implements IJstSchoolRepository {
+  private model;
+
+  constructor(model: Model<JstSchoolDocument>) {
+    this.model = model;
+  }
+
+  toDomain(document: JstSchoolDocument) {
+    return new JstSchoolEntity({
+      id: document._id.toString(),
+      jstProjectId: document.jstProjectId.toString(),
+      address: document.address,
+      name: document.name,
+      email: document.email,
+      phone: document.phone,
+      libId: document.libId,
+      szId: document.szId,
+    });
+  }
+
+  async add(payload: AddJstSchoolDto): Promise<JstSchoolEntity> {
+    const doc = await this.model.create(payload);
+    return this.toDomain(doc);
+  }
+
+  async findByProjectId(projectId: string): Promise<JstSchoolEntity[]> {
+    const docs = await this.model
+      .find({ jstProjectId: projectId })
+      .sort({ name: 1 });
+
+    return docs.map((doc) => this.toDomain(doc));
+  }
+}

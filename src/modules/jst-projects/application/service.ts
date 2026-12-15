@@ -1,5 +1,6 @@
 import { CONFLICT, NOT_FOUND } from "../../../constants/http";
 import appAssert from "../../../utils/appAssert";
+import { IJstSchoolRepository } from "../../jst-schools/domain/repository.interface";
 import { IJstProjectRepository } from "../domain/repository.interface";
 import { AddJstProjectDto } from "../dto/add";
 import { UpdateJstProjectDescriptionDto } from "../dto/update-description";
@@ -8,9 +9,14 @@ import { UpdateJstProjectServiceUrlDto } from "../dto/update-service-url.dto";
 
 export class JstProjectService {
   private jstProjectRepository: IJstProjectRepository;
+  private jstSchoolRepository: IJstSchoolRepository;
 
-  constructor(jstProjectRepository: IJstProjectRepository) {
+  constructor(
+    jstProjectRepository: IJstProjectRepository,
+    jstSchoolRepository: IJstSchoolRepository,
+  ) {
     this.jstProjectRepository = jstProjectRepository;
+    this.jstSchoolRepository = jstSchoolRepository;
   }
 
   async add(currentUserId: string, payload: AddJstProjectDto) {
@@ -32,9 +38,17 @@ export class JstProjectService {
   }
 
   async findOne(projectId: string) {
-    return this.jstProjectRepository.findOne(projectId);
-  }
+    const jstProject = await this.jstProjectRepository.findOne(projectId);
 
+    appAssert(jstProject, NOT_FOUND, "JST Project not found.");
+
+    const schools = await this.jstSchoolRepository.findByProjectId(projectId);
+
+    return {
+      ...jstProject,
+      schools,
+    };
+  }
   async toggleStatus(projectId: string) {
     const jstProject = await this.jstProjectRepository.findOne(projectId);
 

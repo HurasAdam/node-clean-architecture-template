@@ -14,6 +14,7 @@ import { createContactRegistryRoutes } from "../modules/contactRegistry/presenta
 import { createFaqItemRoutes } from "../modules/faq-item/presentation/route";
 import { createFaqRoutes } from "../modules/faqs/presentation/routes";
 import { createJstProjectRoute } from "../modules/jst-projects/presentation/route";
+import { createJstSchoolRoutes } from "../modules/jst-schools/presentation/route";
 import { createProductCategoryRoutes } from "../modules/product-categories/presentation/product-category.route";
 import { createProductTopicRoutes } from "../modules/product-topics/presentation/product-topic.route";
 import { createProductRoutes } from "../modules/products/presentation/product.route";
@@ -243,6 +244,16 @@ export function createApiRouter(container: Container) {
     "/jst-projects",
     container.authGuard.authenticate,
     createJstProjectRoute(container),
+  );
+
+  /**
+   * Jst schools
+   */
+
+  router.use(
+    "/jst-schools",
+    container.authGuard.authenticate,
+    createJstSchoolRoutes(container),
   );
 
   /**
