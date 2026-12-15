@@ -55,4 +55,10 @@ export class JstSchoolRepository implements IJstSchoolRepository {
 
     return this.toDomain(doc);
   }
+
+  async deleteOne(schoolId: string): Promise<JstSchoolEntity | null> {
+    const doc = await this.model.findByIdAndDelete(schoolId);
+    if (!doc) return null;
+    return this.toDomain(doc);
+  }
 }

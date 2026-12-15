@@ -27,4 +27,12 @@ export class JstSchoolController {
 
     return res.sendStatus(NO_CONTENT);
   });
+
+  deleteOne = catchErrors(async (req, res) => {
+    const { schoolId } = req.params;
+
+    await this.jstSchoolService.deleteOne(schoolId);
+
+    return res.sendStatus(NO_CONTENT);
+  });
 }

@@ -22,4 +22,12 @@ export class JstSchoolService {
 
     return this.jstSchoolRepository.updateOne(schoolId, payload);
   }
+
+  async deleteOne(schoolId: string) {
+    const school = await this.jstSchoolRepository.findOne(schoolId);
+
+    appAssert(school, NOT_FOUND, "JST School not found.");
+
+    return this.jstSchoolRepository.deleteOne(schoolId);
+  }
 }

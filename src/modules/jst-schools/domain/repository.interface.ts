@@ -10,4 +10,6 @@ export interface IJstSchoolRepository {
     schoolId: string,
     payload: UpdateJstSchoolDto,
   ) => Promise<JstSchoolEntity | null>;
+
+  deleteOne: (schoolId: string) => Promise<JstSchoolEntity | null>;
 }

@@ -11,6 +11,7 @@ export const createJstSchoolRoutes = (container: Container) => {
 
   router.post("/", container.jstSchool.controller.add);
   router.patch("/:schoolId", container.jstSchool.controller.updateOne);
+  router.delete("/:schoolId", container.jstSchool.controller.deleteOne);
 
   return router;
 };
