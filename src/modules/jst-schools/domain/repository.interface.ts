@@ -12,4 +12,5 @@ export interface IJstSchoolRepository {
   ) => Promise<JstSchoolEntity | null>;
 
   deleteOne: (schoolId: string) => Promise<JstSchoolEntity | null>;
+  deleteSchoolsByProjectId: (projectId: string) => Promise<void>;
 }

@@ -101,7 +101,11 @@ export class JstProjectService {
   async deleteOne(projectId: string) {
     const existingJstProject =
       await this.jstProjectRepository.findOne(projectId);
-    appAssert(existingJstProject, NOT_FOUND, "JST Project Not found");
+
+    appAssert(existingJstProject, NOT_FOUND, "JST Project not found.");
+
+    await this.jstSchoolRepository.deleteSchoolsByProjectId(projectId);
+
     return this.jstProjectRepository.deleteOne(projectId);
   }
 }

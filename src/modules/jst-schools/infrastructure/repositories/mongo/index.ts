@@ -61,4 +61,8 @@ export class JstSchoolRepository implements IJstSchoolRepository {
     if (!doc) return null;
     return this.toDomain(doc);
   }
+
+  async deleteSchoolsByProjectId(projectId: string): Promise<void> {
+    await this.model.deleteMany({ jstProjectId: projectId });
+  }
 }
