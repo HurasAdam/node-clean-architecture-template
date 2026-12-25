@@ -1,4 +1,4 @@
-import { Model } from "mongoose";
+import { Model, Types } from "mongoose";
 import { JstSchoolEntity } from "../../../domain/entity";
 import { IJstSchoolRepository } from "../../../domain/repository.interface";
 import { AddJstSchoolDto } from "../../../dto/add";
@@ -42,6 +42,29 @@ export class JstSchoolRepository implements IJstSchoolRepository {
     const doc = await this.model.findById(schoolId);
     if (!doc) return null;
     return this.toDomain(doc);
+  }
+
+  async countSchoolsByProjectIds(projectIds: string[]) {
+    const result = await this.model.aggregate([
+      {
+        $match: {
+          jstProjectId: {
+            $in: projectIds.map((id) => new Types.ObjectId(id)),
+          },
+        },
+      },
+      {
+        $group: {
+          _id: "$jstProjectId",
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+
+    return result.map((item) => ({
+      projectId: item._id.toString(),
+      count: item.count,
+    }));
   }
 
   async updateOne(

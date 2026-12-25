@@ -1,6 +1,7 @@
 import { Model } from "mongoose";
 import { JstProjectEntity } from "../../../domain/entity";
 import { IJstProjectRepository } from "../../../domain/repository.interface";
+import { findOptions } from "../../../domain/types";
 import { AddJstProjectDto } from "../../../dto/add";
 import { UpdateJstProjectDescriptionDto } from "../../../dto/update-description";
 import { UpdateJstProjectNameDto } from "../../../dto/update-name.dto";
@@ -35,8 +36,11 @@ export class JstProjectRepository implements IJstProjectRepository {
     return this.toDomain(doc);
   }
 
-  async find(): Promise<JstProjectEntity[]> {
-    const docs = await this.model.find();
+  async find(options: findOptions = {}): Promise<JstProjectEntity[]> {
+    const filter = options.isPublicOnly ? { isPublic: true } : {};
+
+    const docs = await this.model.find(filter);
+
     return docs.map((doc) => this.toDomain(doc));
   }
 

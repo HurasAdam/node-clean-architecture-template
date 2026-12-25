@@ -3,13 +3,15 @@ import { UpdateJstProjectDescriptionDto } from "../dto/update-description";
 import { UpdateJstProjectNameDto } from "../dto/update-name.dto";
 import { UpdateJstProjectServiceUrlDto } from "../dto/update-service-url.dto";
 import { JstProjectEntity } from "./entity";
+import { findOptions } from "./types";
 
 export interface IJstProjectRepository {
   add: (
     currentUserId: string,
     payload: AddJstProjectDto,
   ) => Promise<JstProjectEntity>;
-  find: () => Promise<JstProjectEntity[]>;
+
+  find(options?: findOptions): Promise<JstProjectEntity[]>;
   findOne: (projectId: string) => Promise<JstProjectEntity | null>;
   findByName: (name: string) => Promise<JstProjectEntity | null>;
   existsByName(name: string): Promise<boolean>;

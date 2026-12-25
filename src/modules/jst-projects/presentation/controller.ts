@@ -27,6 +27,15 @@ export class JstProjectController {
     return res.status(OK).json(serviceResponse);
   });
 
+  findPublic = catchErrors(async (req, res) => {
+    console.log(req.user);
+    const serviceResponse = await this.jstProjectService.find({
+      isPublicOnly: true,
+    });
+
+    return res.status(OK).json(serviceResponse);
+  });
+
   findOne = catchErrors(async (req, res) => {
     const { projectId } = req.params;
     const serviceResponse = await this.jstProjectService.findOne(projectId);

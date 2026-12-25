@@ -11,6 +11,8 @@ export const createJstProjectRoute = (container: Container) => {
 
   router.post("/", container.jstProject.controller.add);
   router.get("/", container.jstProject.controller.find);
+  router.get("/public", container.jstProject.controller.findPublic);
+
   router.get("/:projectId", container.jstProject.controller.findOne);
   router.patch("/:projectId/name", container.jstProject.controller.updateName);
   router.patch(

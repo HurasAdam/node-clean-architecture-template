@@ -2,6 +2,7 @@ import { CONFLICT, NOT_FOUND } from "../../../constants/http";
 import appAssert from "../../../utils/appAssert";
 import { IJstSchoolRepository } from "../../jst-schools/domain/repository.interface";
 import { IJstProjectRepository } from "../domain/repository.interface";
+import { findOptions } from "../domain/types";
 import { AddJstProjectDto } from "../dto/add";
 import { UpdateJstProjectDescriptionDto } from "../dto/update-description";
 import { UpdateJstProjectNameDto } from "../dto/update-name.dto";
@@ -33,10 +34,23 @@ export class JstProjectService {
     return this.jstProjectRepository.add(currentUserId, payload);
   }
 
-  async find() {
-    return this.jstProjectRepository.find();
-  }
+  async find(options: findOptions = {}) {
+    const projects = await this.jstProjectRepository.find(options);
 
+    const projectIds = projects.map((project) => project.id);
+
+    const schoolsCounts =
+      await this.jstSchoolRepository.countSchoolsByProjectIds(projectIds);
+
+    const countsMap = new Map(
+      schoolsCounts.map((item) => [item.projectId, item.count]),
+    );
+
+    return projects.map((project) => ({
+      ...project,
+      schoolsCount: countsMap.get(project.id) ?? 0,
+    }));
+  }
   async findOne(projectId: string) {
     const jstProject = await this.jstProjectRepository.findOne(projectId);
 

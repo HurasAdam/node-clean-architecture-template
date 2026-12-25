@@ -189,6 +189,7 @@ export function initContainer() {
   const authMiddleware = new AuthMiddleware(
     repositories.userRepository,
     repositories.sessionRepository,
+    repositories.roleRepository,
   );
 
   return {
