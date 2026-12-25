@@ -8,6 +8,7 @@ export class WorkspaceEntity {
   public name: string;
   public labelColor: string;
   public iconKey: string;
+  public emoji: string;
   public owner: string;
   public description: string;
   public inviteCode: string;
@@ -17,6 +18,7 @@ export class WorkspaceEntity {
     name: string,
     labelColor: string,
     iconKey: string,
+    emoji: string,
     owner: string,
     description: string,
     inviteCode: string,
@@ -25,6 +27,7 @@ export class WorkspaceEntity {
     this.name = name;
     this.labelColor = labelColor;
     this.iconKey = iconKey;
+    this.emoji = emoji;
     this.owner = owner;
     this.description = description;
     this.inviteCode = inviteCode;

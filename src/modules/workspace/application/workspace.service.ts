@@ -109,6 +109,7 @@ export class WorkspaceService {
       name: workspace.name,
       description: workspace.description,
       labelColor: workspace.labelColor,
+      emoji: workspace.emoji,
       iconKey: workspace.iconKey,
       ...(isOwner && {
         inviteCode: workspace.inviteCode,

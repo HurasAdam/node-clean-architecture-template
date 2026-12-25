@@ -9,6 +9,7 @@ export const addWorkspaceDto = z.object({
   name: z.string().min(2).max(25),
   description: z.string().max(200).optional(),
   iconKey: z.string(),
+  emoji: z.string().min(1, "Wybierz emoji."),
   labelColor: z.string(),
   members: z.array(z.string()).default([]),
 });

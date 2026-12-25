@@ -17,6 +17,7 @@ export class WorkspaceRepository implements IWorkspaceRepository {
       doc.name,
       doc.labelColor,
       doc.iconKey,
+      doc.emoji,
       doc.owner.toString(),
       doc.description,
       doc.inviteCode,

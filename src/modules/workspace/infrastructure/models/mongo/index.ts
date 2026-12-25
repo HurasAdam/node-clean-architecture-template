@@ -6,6 +6,7 @@ export interface WorkspaceDocument extends Document {
   description: string;
   labelColor: string;
   iconKey: string;
+  emoji: string;
   owner: mongoose.Types.ObjectId;
   inviteCode: string;
   createdAt: string;
@@ -18,6 +19,7 @@ const workspaceSchema = new Schema<WorkspaceDocument>(
     description: { type: String, required: false },
     labelColor: { type: String, required: true, default: "#475569" },
     iconKey: { type: String, required: true, default: "blocks" },
+    emoji: { type: String, required: true, default: "📚" },
     owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
