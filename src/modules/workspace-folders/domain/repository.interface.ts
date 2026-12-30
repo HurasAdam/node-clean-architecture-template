@@ -4,6 +4,7 @@ import { WorkspaceFolderEntity } from "./workspace-folder.entity";
 
 export interface IWorkspaceFolderRepository {
   add: (userId: string, payload: AddWorkspaceFolderDto) => Promise<unknown>;
+  findByIds(ids: string[]): Promise<WorkspaceFolderEntity[]>;
   findOne: (folderId: string) => Promise<WorkspaceFolderEntity | null>;
   findOneByNameAndWorkspace(
     workspaceId: string,

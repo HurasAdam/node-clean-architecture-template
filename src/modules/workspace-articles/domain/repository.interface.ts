@@ -1,8 +1,13 @@
+import { FindWorkspaceArticlesDto } from "../dto/find-workspace-articles.dto";
 import { UpdateWorkspaceArticleDto } from "../dto/update";
 import { WorkspaceArticleEntity } from "./workspace-folder.entity";
 
 export interface IWorkspaceArticleRepository {
   add(userId: string, payload: {}): Promise<WorkspaceArticleEntity>;
+  findByWorkspace(
+    workspaceId: string,
+    criteria: FindWorkspaceArticlesDto,
+  ): Promise<WorkspaceArticleEntity[]>;
   findOne(
     articleId: string,
     workspaceId: string,

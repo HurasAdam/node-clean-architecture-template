@@ -6,6 +6,7 @@ import { IWorkspaceFolderRepository } from "../../workspace-folders/domain/repos
 import { IWorkspaceMemberRepository } from "../../workspace-members/domain/repository.interface";
 import { IWorkspaceRepository } from "../../workspace/domain/repository.interface";
 import { IWorkspaceArticleRepository } from "../domain/repository.interface";
+import { FindWorkspaceArticlesDto } from "../dto/find-workspace-articles.dto";
 import { UpdateWorkspaceArticleDto } from "../dto/update";
 
 export class WorkspaceArticleService {
@@ -101,6 +102,65 @@ export class WorkspaceArticleService {
     });
 
     return article;
+  }
+
+  async findByWorkspace(
+    currentUserId: string,
+    workspaceId: string,
+    filters: FindWorkspaceArticlesDto,
+  ) {
+    const workspace = await this.workspaceRepository.findOne(workspaceId);
+
+    appAssert(workspace, NOT_FOUND, "Workspace not found");
+
+    const member = await this.workspaceMemberRepository.findByUserAndWorkspace(
+      currentUserId,
+      workspaceId,
+    );
+
+    appAssert(member, FORBIDDEN, "You don't have access to this workspace");
+
+    const articles = await this.workspaceArticleRepository.findByWorkspace(
+      workspaceId,
+      filters,
+    );
+
+    const folderIds = [...new Set(articles.map((article) => article.folderId))];
+
+    const userIds = [...new Set(articles.map((article) => article.createdBy))];
+
+    const [folders, users] = await Promise.all([
+      this.workspaceFolderRepository.findByIds(folderIds),
+      this.userRepository.findByIds(userIds),
+    ]);
+
+    const foldersMap = new Map(folders.map((folder) => [folder.id, folder]));
+    const usersMap = new Map(users.map((user) => [user.id, user]));
+
+    return articles.map((article) => {
+      const folder = foldersMap.get(article.folderId);
+      const author = usersMap.get(article.createdBy);
+
+      const { folderId, ...articleData } = article;
+
+      return {
+        ...articleData,
+        createdBy: author
+          ? {
+              id: author.id,
+              name: author.name,
+              surname: author.surname,
+            }
+          : null,
+        folder: folder
+          ? {
+              id: folder.id,
+              name: folder.name,
+              color: folder.color,
+            }
+          : null,
+      };
+    });
   }
 
   async findOne(userId: string, workspaceId: string, articleId: string) {

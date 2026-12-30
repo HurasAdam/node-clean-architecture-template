@@ -1,6 +1,7 @@
 import { Model, Types } from "mongoose";
 import { IWorkspaceArticleRepository } from "../../../domain/repository.interface";
 import { WorkspaceArticleEntity } from "../../../domain/workspace-folder.entity";
+import { FindWorkspaceArticlesDto } from "../../../dto/find-workspace-articles.dto";
 import { UpdateWorkspaceArticleDto } from "../../../dto/update";
 import { WorkspaceArticleDocument } from "../../models/mongo";
 
@@ -32,6 +33,37 @@ export class WorkspaceArticleRepository implements IWorkspaceArticleRepository {
     return this.toDomain(document);
   }
 
+  async findByWorkspace(
+    workspaceId: string,
+    criteria: FindWorkspaceArticlesDto,
+  ): Promise<WorkspaceArticleEntity[]> {
+    const { search, folderId, label, sort } = criteria;
+
+    const filter: Record<string, unknown> = { workspaceId };
+
+    if (search) {
+      filter.title = { $regex: search, $options: "i" };
+    }
+
+    if (folderId) filter.folderId = folderId;
+    if (label) filter.label = label;
+
+    const query = this.model.find(filter);
+
+    switch (sort) {
+      case "oldest":
+        query.sort({ createdAt: 1 });
+        break;
+      case "alphabetical":
+        query.sort({ title: 1 });
+        break;
+      default:
+        query.sort({ createdAt: -1 });
+    }
+
+    const docs = await query;
+    return docs.map((doc) => this.toDomain(doc));
+  }
   async findOne(
     articleId: string,
     workspaceId: string,

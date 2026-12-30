@@ -2,6 +2,7 @@ import { CREATED, NO_CONTENT, NOT_FOUND, OK } from "../../../constants/http";
 import appAssert from "../../../utils/appAssert";
 import catchErrors from "../../../utils/catchErrors";
 import { WorkspaceArticleService } from "../application/workspace-article.service";
+import { findWorkspaceArticlesDto } from "../dto/find-workspace-articles.dto";
 import { updateWorkspaceArticleDto } from "../dto/update";
 import { WorkspaceArticleMapper } from "../dto/workspace-article-list-item.dto";
 
@@ -18,6 +19,19 @@ export class WorkspaceArticleController {
     await this.workspaceArticleService.add(currentUserId, payload);
 
     return res.sendStatus(CREATED);
+  });
+
+  findByWorkspace = catchErrors(async (req, res) => {
+    const { workspaceId } = req.params;
+    const { userId: currentUserId } = req;
+    const filters = findWorkspaceArticlesDto.parse(req.query);
+    const serviceResponse = await this.workspaceArticleService.findByWorkspace(
+      currentUserId,
+      workspaceId,
+
+      filters,
+    );
+    return res.status(OK).json(serviceResponse);
   });
 
   findOne = catchErrors(async (req, res) => {

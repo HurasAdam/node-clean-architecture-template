@@ -27,6 +27,16 @@ export class workspaceFolderRepository implements IWorkspaceFolderRepository {
     return this.model.create({ ...payload, createdBy: userId });
   }
 
+  async findByIds(ids: string[]) {
+    if (ids.length === 0) return [];
+
+    const folders = await this.model.find({
+      _id: { $in: ids },
+    });
+
+    return folders.map((folder) => this.toDomain(folder));
+  }
+
   async findOne(folderId: string): Promise<WorkspaceFolderEntity | null> {
     const doc = await this.model.findById(folderId);
     if (!doc) return null;
